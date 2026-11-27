@@ -7,7 +7,8 @@ def generate_invoice(receipt_string: str) -> str:
     Invoice = "VAT RECEIPT\n\n"
     original_total = 0
     VAT_total = 0
-    for line in receipt_string.split("\n"):
+    lines = receipt_string.splitlines()
+    for line in lines:
         VAT_price = float(line[-4:])
         original_price = VAT_price*0.8
 

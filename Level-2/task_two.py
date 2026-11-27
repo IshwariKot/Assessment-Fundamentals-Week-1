@@ -13,12 +13,46 @@ basket = []
 
 
 def add_to_basket(item: dict) -> list:
-    pass
-
+    basket.append(item)
+    return basket
 
 
 def generate_receipt(basket: list) -> str:
-    pass
+    if len(basket) == 0:
+        return "Basket is empty"
+
+    Total = 0.0
+    Receipt = ""
+    item_count = basket_count(basket)
+    for item, count in item_count.items():
+        name = item[0]
+        price = item[1]
+        item_total = price*count
+
+        Total = Total + item_total
+
+        if price == 0:
+            Receipt = Receipt + name + " x " + str(count) + " - Free"
+        else:
+            Receipt = Receipt + name + " x " + \
+                str(count) + " - £" + str(format(item_total, '.2f')+"\n")
+
+    Receipt += "Total: £" + str(format((Total), '.2f'))
+    return Receipt
+
+
+def basket_count(basket: list) -> dict:
+    """This function will take in basket as a list 
+    containing dictionaries of each each item's name and price. It will return a 
+    dictionary with the key being name and price as a tuple, and the count being the value"""
+    Items = []
+    item_count = {}
+    for each in basket:
+        Items.append((each['name'], each["price"]))
+    for item in Items:
+        counter = Items.count(item)
+        item_count[item] = counter
+    return item_count
 
 #####
 #

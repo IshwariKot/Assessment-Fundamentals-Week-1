@@ -13,7 +13,20 @@ def add_to_basket(item: dict) -> list:
 
 
 def generate_receipt(basket: list) -> str:
-    return  # return the receipt string
+    if len(basket) == 0:
+        return "Basket is empty"
+
+    Total = 0.0
+    Receipt = ""
+    for each in basket:
+        Total = Total + each['price']
+        if each['price'] == 0:
+            Receipt += (each['name'] + " - Free\n")
+        else:
+            Receipt += (each['name'] + " - £" +
+                        str(format(each['price'], '.2f')) + "\n")
+    Receipt += "Total: £" + str(format((Total), '.2f'))
+    return Receipt
 
 
 if __name__ == "__main__":
