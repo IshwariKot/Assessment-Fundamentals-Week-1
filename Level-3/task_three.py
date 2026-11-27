@@ -4,8 +4,31 @@ Note: Do not add ANY variables to the global scope. This WILL break the tests.
 
 
 def generate_invoice(receipt_string: str) -> str:
+    Invoice = "VAT RECEIPT\n\n"
+    original_total = 0
+    VAT_total = 0
+    for line in receipt_string.split("\n"):
+        VAT_price = float(line[-4:])
+        original_price = VAT_price*0.8
 
-    return  # return the invoice string
+        if line[0:5] == "Total":
+            original_total = original_price
+            VAT_total = VAT_price - original_price
+
+        else:
+            Invoice = Invoice + line[0:-4]
+            Invoice = Invoice + str(format(original_price, '.2f')) + "\n"
+
+    inc_VAT = format(original_total + VAT_total, '.2f')
+    original_total = format(original_total, '.2f')
+    VAT_total = format(VAT_total, '.2f')
+    Invoice = Invoice + "\nTotal: £" + \
+        str(original_total,) + "\nVAT: £" + str(VAT_total) + \
+        "\nTotal inc VAT: £" + str(inc_VAT)
+    return Invoice
+
+
+# def generate
 
 
 if __name__ == "__main__":
